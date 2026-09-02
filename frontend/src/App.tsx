@@ -20,6 +20,8 @@ import { CSS } from '@dnd-kit/utilities';
 import { useBoardStore } from './store/useBoardStore';
 import './App.css';
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001';
+
 type Card = {
   _id: string;
   title: string;
@@ -139,7 +141,7 @@ export default function App() {
 
     const loadBoard = async () => {
       try {
-        const response = await fetch(`http://localhost:3001/boards/${boardId}`);
+        const response = await fetch(`${API_URL}/boards/${boardId}`);
 
         if (!response.ok) {
           return;
@@ -173,7 +175,7 @@ export default function App() {
     setError('');
 
     try {
-      const response = await fetch(`http://localhost:3001/boards/${boardId}`);
+      const response = await fetch(`${API_URL}/boards/${boardId}`);
 
       if (!response.ok) {
         throw new Error('Board not found');
@@ -193,7 +195,7 @@ export default function App() {
   ) => {
     event.preventDefault();
 
-    const response = await fetch('http://localhost:3001/boards', {
+    const response = await fetch(`${API_URL}/boards`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -231,7 +233,7 @@ export default function App() {
     }
 
     const response = await fetch(
-      `http://localhost:3001/boards/${board.publicId}`,
+      `${API_URL}/boards/${board.publicId}`,
       {
         method: 'PATCH',
         headers: {
@@ -261,7 +263,7 @@ export default function App() {
     }
 
     const response = await fetch(
-      `http://localhost:3001/boards/${board.publicId}`,
+      `${API_URL}/boards/${board.publicId}`,
       {
         method: 'DELETE',
       },
@@ -285,7 +287,7 @@ export default function App() {
     }
 
     const response = await fetch(
-      `http://localhost:3001/boards/${board.publicId}/cards`,
+      `${API_URL}/boards/${board.publicId}/cards`,
       {
         method: 'POST',
         headers: {
@@ -321,7 +323,7 @@ export default function App() {
     }
 
     const response = await fetch(
-      `http://localhost:3001/boards/cards/${cardId}`,
+      `${API_URL}/boards/cards/${cardId}`,
       {
         method: 'DELETE',
       },
@@ -350,7 +352,7 @@ export default function App() {
     }
 
     const response = await fetch(
-      `http://localhost:3001/boards/cards/${card._id}`,
+      `${API_URL}/boards/cards/${card._id}`,
       {
         method: 'PATCH',
         headers: {
@@ -470,7 +472,7 @@ export default function App() {
 
     await Promise.all(
       changedCards.map((card) =>
-        fetch(`http://localhost:3001/boards/cards/${card._id}`, {
+        fetch(`${API_URL}/boards/cards/${card._id}`, {
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',
